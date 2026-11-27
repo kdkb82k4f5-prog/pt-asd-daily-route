@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#111827">
+<title>葡語日常路線訓練 · ASD</title>
+<style>
+:root{
+  --bg:#0f1115;--fg:#f2f4f8;--muted:#9aa3b2;--card:#191d24;--line:#2b323d;
+  --pri:#3b82f6;--ok:#22c55e;--no:#ef4444;--warn:#d97706;--scale:1;
+}
+@media(prefers-color-scheme:light){
+  :root{--bg:#f6f7f9;--fg:#14181f;--muted:#5f6875;--card:#fff;--line:#dfe3e9}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;
+  font-size:calc(16px * var(--scale));line-height:1.5;-webkit-text-size-adjust:100%}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 96px env(safe-area-inset-left)}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+h1{font-size:calc(17px * var(--scale));margin:0;font-weight:600}
+.sub{font-size:calc(12px * var(--scale));color:var(--muted)}
+main{padding:12px 14px}
+.screen{display:none}.screen.on{display:block}
+.banner{display:none;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--warn);
+  border-radius:8px;padding:10px;font-size:calc(13px * var(--scale));margin-bottom:10px}
+.banner b{display:block;margin-bottom:4px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.tabs button{padding:9px 2px;border-radius:9px;border:1px solid var(--line);background:var(--card);
+  color:var(--fg);font-size:calc(12px * var(--scale));font-family:inherit;font-weight:500}
+.tabs button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.mods{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.mods button{padding:10px 4px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  color:var(--fg);font-family:inherit;font-size:calc(12px * var(--scale))}
+.mods button.on{border-color:var(--pri);background:rgba(59,130,246,.12);font-weight:600}
+.mods .em{font-size:calc(20px * var(--scale));display:block;margin-bottom:2px}
+.sub-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.sub-tabs button{flex:0 0 auto;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:calc(12px * var(--scale))}
+.sub-tabs button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;
+  text-align:center;transition:transform .08s;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.card:active{transform:scale(.97)}
+.card .icon{font-size:calc(34px * var(--scale));line-height:1.1;margin-bottom:4px}
+.pt{display:block;font-weight:600;font-size:calc(14px * var(--scale));line-height:1.25}
+.resp{display:block;font-size:calc(10px * var(--scale));color:var(--muted);font-family:ui-monospace,Menlo,monospace;margin-top:2px}
+.zh{display:block;font-size:calc(11.5px * var(--scale));color:var(--muted);margin-top:2px}
+.tag{display:inline-block;font-size:calc(9px * var(--scale));padding:1px 5px;border-radius:4px;background:rgba(59,130,246,.15);color:var(--pri);margin-top:4px}
+.mini-spk{margin-top:6px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:rgba(59,130,246,.12);color:var(--pri);font-size:calc(11px * var(--scale));font-weight:600;width:90%}
+.mini-spk:active{background:var(--pri);color:#fff}
+.row{display:flex;gap:8px;margin:8px 0}
+.btn{flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+  color:var(--fg);font-family:inherit;font-size:calc(14px * var(--scale));font-weight:500}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn:disabled{opacity:.45}
+button{cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--pri);outline-offset:3px}
+div.card,button.opt,button.sline{color:var(--fg);font:inherit;width:100%}
+button.sline{text-align:left}
+.hide-zh .zh,.hide-zh #qz{display:none!important}
+[hidden]{display:none!important}
+.copy-area{width:100%;min-height:160px;margin-top:12px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px}
+.sync-panel{display:flex;align-items:center;gap:10px;padding:9px 11px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:calc(12px * var(--scale));color:var(--muted)}
+#storageState{flex:1}
+@media(min-width:760px){main{max-width:860px;margin:0 auto}header{padding-left:max(14px,calc((100vw - 832px)/2));padding-right:max(14px,calc((100vw - 832px)/2))}}
+.instr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;margin:10px 0}
+.instr .q{font-size:calc(20px * var(--scale));font-weight:600;line-height:1.3}
+.instr .r{font-size:calc(12px * var(--scale));color:var(--muted);font-family:ui-monospace,Menlo,monospace;margin-top:4px}
+.instr .z{font-size:calc(12px * var(--scale));color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.opt{position:relative;background:var(--card);border:2px solid var(--line);border-radius:14px;
+  padding:16px 6px;text-align:center;transition:.12s}
+.opt .icon{font-size:calc(40px * var(--scale));line-height:1.05}
+.opt.good{border-color:var(--ok);background:rgba(34,197,94,.14)}
+.opt.bad{border-color:var(--no);background:rgba(239,68,68,.12)}
+.mark{position:absolute;top:3px;right:7px;font-size:calc(17px * var(--scale))}
+.bar{display:flex;justify-content:space-between;font-size:calc(12px * var(--scale));color:var(--muted);margin-top:6px}
+.track{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:4px}
+.fill{height:100%;background:var(--pri);width:0;transition:width .3s}
+.sec{margin-top:18px}
+.sec h3{font-size:calc(15px * var(--scale));margin:0 0 3px;padding-top:12px;border-top:1px solid var(--line);color:var(--pri)}
+.sec .hint{font-size:calc(12px * var(--scale));color:var(--muted);margin-bottom:8px}
+.sline{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+  border-radius:11px;padding:11px;margin:6px 0}
+.sline .tx{flex:1}
+.sline .sp{font-size:calc(18px * var(--scale));opacity:.7}
+.playing{box-shadow:0 0 0 2px var(--pri)}
+.note{font-size:calc(12.5px * var(--scale));color:var(--muted);margin-top:10px}
+.set{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.set label{display:flex;align-items:center;justify-content:space-between;padding:9px 0;font-size:calc(14px * var(--scale));
+  border-bottom:1px solid var(--line)}
+.set label:last-child{border:0}
+input[type=range]{width:140px;accent-color:var(--pri)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--pri)}
+select{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px;font-size:calc(13px * var(--scale));max-width:200px}
+table{width:100%;border-collapse:collapse;font-size:calc(13px * var(--scale))}
+th,td{border-bottom:1px solid var(--line);padding:7px 5px;text-align:left}
+th{font-size:calc(11px * var(--scale));color:var(--muted)}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}
+.sum{text-align:center;padding:20px}
+.sum .big{font-size:calc(42px * var(--scale));font-weight:600}
+.flash{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;
+  justify-content:center;z-index:60;padding:20px}
+.flash.on{display:flex}
+.flash .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;
+  text-align:center;max-width:360px;width:100%}
+.flash .box .icon{font-size:calc(56px * var(--scale))}
+.flash .box .pt{font-size:calc(23px * var(--scale));line-height:1.25;margin-top:6px}
+.flash .box .zh{font-size:calc(15px * var(--scale));margin-top:4px}
+.flash .box .tip{font-size:calc(12.5px * var(--scale));color:var(--fg);background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);padding:10px;border-radius:10px;margin-top:10px;text-align:left}
+.tip-pt{font-weight:600;color:var(--pri);font-size:calc(14px * var(--scale));margin-top:4px}
+.bigspk{width:100%;padding:13px;margin-top:10px;border:0;border-radius:12px;background:var(--pri);
+  color:#fff;font-size:calc(16px * var(--scale));font-weight:600;font-family:inherit}
+.bigspk.sec-btn{background:var(--card);color:var(--pri);border:1.5px solid var(--pri)}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);
+  background:var(--card);border-top:1px solid var(--line);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:50}
+nav button{border:0;background:none;color:var(--muted);font-family:inherit;font-size:calc(11px * var(--scale));padding:6px 2px;border-radius:8px}
+nav button .em{display:block;font-size:calc(19px * var(--scale));line-height:1.2}
+nav button.on{color:var(--pri);font-weight:600}
+</style>
+</head>
+<body>
+
+<header>
+  <div><h1>葡語日常路線訓練</h1><div class="sub">ASD 視覺溝通 · 名詞 · 動詞 · 互動短句｜pt-PT</div></div>
+  <button class="btn" style="flex:0 0 auto;padding:9px 12px;font-size:calc(13px * var(--scale))" onclick="stopAll();speak('Vamos lá!')">🔊 試音</button>
+</header>
+
+<main>
+<div class="sync-panel" id="syncPanel" data-state="saved"><span id="storageState" role="status">離線可用 · 記錄自動保存於本機瀏覽器</span></div>
+<div class="banner" id="bn">
+  <b>這台裝置還沒裝葡語語音</b>
+  iPad／iPhone 請到「設定 → 輔助使用 → 朗讀內容 → 聲音 → 葡萄牙文 → 葡萄牙 (Joana)」下載，回來重開本頁。
+</div>
+
+<div class="tabs" id="tabs" role="tablist" aria-label="學習頁面">
+  <button class="on" onclick="go('learn')" id="tb-learn" role="tab" aria-controls="s-learn" aria-selected="true" tabindex="0">詞彙圖卡</button>
+  <button onclick="go('sent')" id="tb-sent" role="tab" aria-controls="s-sent" aria-selected="false" tabindex="-1">路線短句</button>
+  <button onclick="go('drill')" id="tb-drill" role="tab" aria-controls="s-drill" aria-selected="false" tabindex="-1">指認練習</button>
+  <button onclick="go('rec')" id="tb-rec" role="tab" aria-controls="s-rec" aria-selected="false" tabindex="-1">練習記錄</button>
+  <button onclick="go('set')" id="tb-set" role="tab" aria-controls="s-set" aria-selected="false" tabindex="-1">字體與語音</button>
+</div>
+
+<div class="screen on" id="s-learn" role="tabpanel" aria-labelledby="tb-learn">
+  <div class="mods" id="modsL"></div>
+  <div class="sub-tabs" id="posFilter">
+    <button class="on" onclick="setPos('all')">全部</button>
+    <button onclick="setPos('noun')">名詞 (物品/地點)</button>
+    <button onclick="setPos('verb')">動詞 (動作/指令)</button>
+    <button onclick="setPos('social')">社交/安全提示</button>
+  </div>
+  <div class="row">
+    <button class="btn pri" onclick="playAll()">▶ 依序朗讀本組</button>
+    <button class="btn" onclick="stopAll()">■ 停止</button>
+  </div>
+  <div class="grid" id="gridL"></div>
+  <div class="note">💡 <b>操作提示：</b>點擊圖卡上方放大查看完整提示；直接點擊圖卡下方的「🔊 互動句」可即時朗讀對應的家長引導短句。</div>
+</div>
+
+<div class="screen" id="s-sent" role="tabpanel" aria-labelledby="tb-sent">
+  <div class="sub-tabs" id="sentCatFilter">
+    <button class="on" onclick="setSentCat('all')">全部短句</button>
+    <button onclick="setSentCat('route')">路線短句 (1-4)</button>
+    <button onclick="setSentCat('tips')">家長互動提示全集 (5-8)</button>
+  </div>
+  <div class="row">
+    <button class="btn pri" onclick="playSentAll()">▶ 連播當前列表</button>
+    <button class="btn" onclick="stopAll()">■ 停止</button>
+  </div>
+  <div class="note">已將所有圖卡內的「家長互動提示」獨立彙整為第 5–8 組短句，方便家長直接點播或連播。</div>
+  <div id="sentBox"></div>
+</div>
+
+<div class="screen" id="s-drill" role="tabpanel" aria-labelledby="tb-drill">
+  <div class="mods" id="modsD"></div>
+  <div class="bar"><span id="pnum">回合 0 / 10</span><span id="pscore">獨立答對 0</span></div>
+  <div class="track" role="progressbar" aria-label="練習進度" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progress"><div class="fill" id="pfill"></div></div>
+  <div class="instr" aria-live="polite"><div class="q" id="q">請先選擇上方場景，再按開始</div><div class="r" id="qr"></div><div class="z" id="qz"></div></div>
+  <div class="opts" id="opts"></div>
+  <div class="row">
+    <button class="btn pri" id="startBtn" onclick="startDrill('word')">單詞聽音指認</button>
+    <button class="btn" id="sentBtn" onclick="startDrill('sent')">短句情境選圖</button>
+  </div>
+  <div class="row">
+    <button class="btn" id="hintBtn" onclick="hint()" disabled>💡 視覺提示</button>
+    <button class="btn" id="repBtn" onclick="repeatQ()" disabled>🔊 再說一次</button>
+  </div>
+  <div class="row"><button class="btn pri" id="nextBtn" onclick="advanceTrial()" hidden>下一題</button></div>
+  <div class="note">每輪 10 題。答錯會提示「Tenta outra vez（再試一次）」並保留選項重試，減少挫折感。</div>
+</div>
+
+<div class="screen" id="s-rec" role="tabpanel" aria-labelledby="tb-rec">
+  <div class="row">
+    <button class="btn" onclick="exportRec()">📋 複製記錄</button>
+    <button class="btn" onclick="clearRec()">🗑️ 清除記錄</button>
+  </div>
+  <div id="recBox"></div>
+</div>
+
+<div class="screen" id="s-set" role="tabpanel" aria-labelledby="tb-set">
+  <div class="set">
+    <label>字體大小縮放 <span><output id="fontValue" for="fontScale">100%</output> <input type="range" id="fontScale" min="0.85" max="1.45" step="0.05" value="1" oninput="setFontScale()"></span></label>
+    <label>朗讀語速 <span><output id="rateValue" for="rate">0.75</output> <input type="range" id="rate" min="0.5" max="1.1" step="0.01" value="0.75" oninput="setRate()"></span></label>
+    <label>答對後自動換題 <input type="checkbox" id="adv" checked></label>
+    <label>顯示中文與提示 <input type="checkbox" id="zhOn" checked onchange="updateChinese()"></label>
+    <label>葡語語音 <select id="voice" onchange="setVoice()"></select></label>
+  </div>
+  <div class="note">所有設定與練習記錄皆自動儲存在本機瀏覽器（localStorage），完全離線可用，無需網路連線。</div>
+</div>
+</main>
+
+<nav aria-label="主要導覽">
+  <button class="on" onclick="go('learn')" aria-current="page"><span class="em">🗂️</span>詞彙</button>
+  <button onclick="go('sent')"><span class="em">🗣️</span>短句</button>
+  <button onclick="go('drill')"><span class="em">🎯</span>練習</button>
+  <button onclick="go('rec')"><span class="em">📊</span>記錄</button>
+  <button onclick="go('set')"><span class="em">⚙️</span>設定</button>
+</nav>
+
+<div class="flash" id="flash" role="dialog" aria-modal="true" aria-labelledby="fPt" onclick="if(event.target===this)closeFlash()">
+  <div class="box">
+    <button class="btn" id="closeFlashBtn" onclick="closeFlash()" style="padding:6px 12px;font-size:calc(13px * var(--scale))">關閉 ×</button>
+    <div id="fIcon" style="margin-top:8px"></div>
+    <span class="pt" id="fPt"></span>
+    <span class="resp" id="fR"></span>
+    <span class="zh" id="fZ"></span>
+    <button class="bigspk" onclick="replayCard()">🔊 朗讀單詞</button>
+    <div class="tip zh" id="fTip"></div>
+    <button class="bigspk sec-btn" onclick="replayTip()">🗣️ 朗讀互動提示短句</button>
+  </div>
+</div>
+
+<script>
+const MODS={
+ escola:{n:'上學出門',em:'🏫',items:[
+  {pt:'escola',zh:'學校',r:'esh-KO-la',icon:'🏫',pos:'noun',art:'a',tipPt:'Hoje vamos à escola.',tipR:'O-zhe VA-moosh a esh-KO-la',tip:'出門前給看圖卡：「Hoje vamos à escola.（今天去學校）」建立預期。'},
+  {pt:'mochila',zh:'書包',r:'moo-SHEE-la',icon:'🎒',pos:'noun',art:'a',tipPt:'Põe a mochila.',tipR:'poyng a moo-SHEE-la',tip:'引導自己背書包：「Põe a mochila.（背上書包）」'},
+  {pt:'garrafa de água',zh:'水瓶',r:'ga-RRA-fa de A-gwa',icon:'🧴',pos:'noun',art:'a',tipPt:'Põe a garrafa de água na mochila.',tipR:'poyng a ga-RRA-fa de A-gwa na moo-SHEE-la',tip:'提醒把水瓶放進書包側袋，或口渴時拿出來指認。'},
+  {pt:'escadas',zh:'樓梯',r:'esh-KA-dash',icon:'🪜',pos:'noun',art:'as',tipPt:'Atenção às escadas.',tipR:'a-ten-SOW ash esh-KA-dash',tip:'上下樓梯前視覺提示：「Atenção às escadas.（小心樓梯）」'},
+  {pt:'elevador',zh:'電梯',r:'e-le-va-DOR',icon:'🛗',pos:'noun',art:'o',tipPt:'Espera pelo elevador.',tipR:'esh-PE-ra PE-loo e-le-va-DOR',tip:'等電梯時練習等待：「Espera pelo elevador.（等電梯）」'},
+  {pt:'professor',zh:'老師',r:'pro-fe-SOR',icon:'👩‍🏫',pos:'noun',art:'o',tipPt:'Diz bom dia ao professor.',tipR:'deesh bong DEE-a ow pro-fe-SOR',tip:'到校門口看到老師時，指圖卡並練習打招呼。'},
+  {pt:'subir',zh:'上樓 / 爬上',r:'soo-BEER',icon:'⬆️',pos:'verb',tipPt:'Subir, subir.',tipR:'soo-BEER, soo-BEER',tip:'走樓梯每踏一步配合節奏說：「Subir, subir.（上樓、上樓）」'},
+  {pt:'descer',zh:'下樓 / 下來',r:'desh-SEHR',icon:'⬇️',pos:'verb',tipPt:'Descer devagar.',tipR:'desh-SEHR de-va-GAR',tip:'下樓梯時牽手慢行：「Descer devagar.（慢慢下樓）」'},
+  {pt:'beber água',zh:'喝水',r:'be-BEHR A-gwa',icon:'💧',pos:'verb',tipPt:'Bebe água.',tipR:'BE-be A-gwa',tip:'遞水瓶時說：「Bebe água.（喝水）」；孩子想喝水時引導說「Água」。'},
+  {pt:'andar',zh:'走路',r:'an-DAR',icon:'🚶',pos:'verb',tipPt:'Anda devagar.',tipR:'AN-da de-va-GAR',tip:'在走廊或馬路旁：「Anda devagar.（慢慢走）」'},
+  {pt:'Bom dia!',zh:'早安！',r:'bong DEE-a',icon:'☀️',pos:'social',tipPt:'Bom dia!',tipR:'bong DEE-a',tip:'早上見到老師或保安時揮手：「Bom dia!」孩子若未開口，可先揮手代替。'},
+  {pt:'Adeus!',zh:'再見 / 拜拜！',r:'a-DEH-oosh',icon:'👋',pos:'social',tipPt:'Adeus! Até logo!',tipR:'a-DEH-oosh! a-TEH LO-goo',tip:'進課室分離前：「Adeus! Até logo!（拜拜，一會兒見！）」給孩子安全感。'}
+ ]},
+
+ montanha:{n:'放學上山',em:'⛰️',items:[
+  {pt:'montanha',zh:'山 / 松山',r:'mon-TA-nya',icon:'⛰️',pos:'noun',art:'a',tipPt:'Agora vamos à montanha.',tipR:'a-GO-ra VA-moosh a mon-TA-nya',tip:'接放學後預告路線：「Agora vamos à montanha.（現在我們去山上）」'},
+  {pt:'trilho',zh:'跑步徑 / 小徑',r:'TREE-lyoo',icon:'🛤️',pos:'noun',art:'o',tipPt:'Vamos pelo trilho.',tipR:'VA-moosh PE-loo TREE-lyoo',tip:'走在步行徑上：「Vamos pelo trilho.（我們走跑步徑）」'},
+  {pt:'árvore',zh:'樹',r:'AR-voo-re',icon:'🌳',pos:'noun',art:'a',tipPt:'Toca na árvore.',tipR:'TO-ka na AR-voo-re',tip:'感官探索：摸摸樹皮「Toca na árvore.（摸摸樹）」'},
+  {pt:'flor',zh:'花',r:'flor',icon:'🌸',pos:'noun',art:'a',tipPt:'Olha a flor!',tipR:'O-lya a flor',tip:'引導共同注意力：「Olha a flor!（看這朵花！）」'},
+  {pt:'pássaro',zh:'小鳥',r:'PA-sa-roo',icon:'🐦',pos:'noun',art:'o',tipPt:'Ouve o pássaro.',tipR:'OH-ve oo PA-sa-roo',tip:'聽聲音找方向：「Ouve o pássaro.（聽小鳥叫）」'},
+  {pt:'banco',zh:'長椅',r:'BAN-koo',icon:'🪑',pos:'noun',art:'o',tipPt:'Senta no banco.',tipR:'SEN-ta noo BAN-koo',tip:'走累了指長椅：「Senta no banco.（坐在長椅上休息）」'},
+  {pt:'correr',zh:'跑步',r:'koo-RREHR',icon:'🏃',pos:'verb',tipPt:'Podes correr.',tipR:'PO-desh koo-RREHR',tip:'在安全空曠處：「Podes correr.（你可以跑）」；有車時說「Não corras.（不要跑）」'},
+  {pt:'caminhar',zh:'散步 / 健行',r:'ka-mi-NYAR',icon:'🥾',pos:'verb',tipPt:'Vamos caminhar.',tipR:'VA-moosh ka-mi-NYAR',tip:'配合步伐節奏：「Vamos caminhar.（我們去散步）」'},
+  {pt:'parar',zh:'停下',r:'pa-RAR',icon:'🛑',pos:'verb',tipPt:'Para!',tipR:'PA-ra',tip:'重要安全指令！遇到路口或跑步太快時：「Para!（停下來！）」'},
+  {pt:'descansar',zh:'休息',r:'desh-kan-SAR',icon:'😮‍💨',pos:'verb',tipPt:'Vamos descansar um pouco.',tipR:'VA-moosh desh-kan-SAR oom POH-koo',tip:'擦汗喝水時：「Vamos descansar um pouco.（我們休息一下）」'},
+  {pt:'por aqui',zh:'這邊走',r:'poor a-KEE',icon:'👉',pos:'social',tipPt:'Vamos por aqui.',tipR:'VA-moosh poor a-KEE',tip:'岔路時用手勢配合：「Vamos por aqui.（我們走這邊）」'},
+  {pt:'em frente',zh:'向前直走',r:'eng FREN-te',icon:'⬆️',pos:'social',tipPt:'Sempre em frente.',tipR:'SEM-pre eng FREN-te',tip:'指前方路徑：「Sempre em frente.（一直往前走）」'}
+ ]},
+
+ parque:{n:'兒童公園',em:'🛝',items:[
+  {pt:'parque',zh:'兒童公園',r:'PAR-ke',icon:'🏞️',pos:'noun',art:'o',tipPt:'Chegámos ao parque!',tipR:'she-GA-moosh ow PAR-ke',tip:'到達公園門口：「Chegámos ao parque!（我們到公園了！）」'},
+  {pt:'baloiço',zh:'鞦韆',r:'ba-LOY-soo',icon:'⛓️',pos:'noun',art:'o',tipPt:'Quero o baloiço.',tipR:'KE-roo oo ba-LOY-soo',tip:'想玩鞦韆時引導指圖卡：「Quero o baloiço.（我要玩鞦韆）」'},
+  {pt:'escorrega',zh:'滑梯',r:'esh-koo-RRE-ga',icon:'🛝',pos:'noun',art:'o',tipPt:'Um, dois, três... escorrega!',tipR:'oom, doysh, tresh... esh-koo-RRE-ga',tip:'滑下去前數一二三：「Um, dois, três... escorrega!（一二三，滑！）」'},
+  {pt:'estrutura de escalada',zh:'攀爬架',r:'esh-troo-TOO-ra de esh-ka-LA-da',icon:'🧗',pos:'noun',art:'a',tipPt:'Segura bem na estrutura.',tipR:'se-GOO-ra beng na esh-troo-TOO-ra',tip:'手腳並用抓緊：「Segura bem na estrutura.（抓緊攀爬架）」'},
+  {pt:'gangorra',zh:'蹺蹺板',r:'gan-GO-rra',icon:'⚖️',pos:'noun',art:'a',tipPt:'Sobe e desce.',tipR:'SO-be e DESH-se',tip:'體驗上下節奏：「Sobe e desce.（上和下）」'},
+  {pt:'casa de banho',zh:'廁所',r:'KA-za de BA-nyoo',icon:'🚻',pos:'noun',art:'a',tipPt:'Queres ir à casa de banho?',tipR:'KE-resh eer a KA-za de BA-nyoo',tip:'重要生理需求！出發玩之前或玩到一半定期問：「Queres ir à casa de banho?（要去廁所嗎？）」'},
+  {pt:'empurrar',zh:'推 (推鞦韆)',r:'em-poo-RRAR',icon:'👐',pos:'verb',tipPt:'Empurra!',tipR:'em-POO-rra',tip:'盪鞦韆互動神句！停下來等孩子眼神或發聲要求：「Empurra!（推我！）」'},
+  {pt:'baloiçar',zh:'盪鞦韆',r:'ba-loy-SAR',icon:'🌬️',pos:'verb',tipPt:'Vamos baloiçar alto!',tipR:'VA-moosh ba-loy-SAR AL-too',tip:'邊推邊說：「Vamos baloiçar alto!（我們盪高高！）」'},
+  {pt:'trepar',zh:'攀爬',r:'tre-PAR',icon:'🐒',pos:'verb',tipPt:'Tu consegues trepar!',tipR:'too kon-SE-gesh tre-PAR',tip:'爬攀爬架時鼓勵：「Tu consegues trepar!（你可以爬上去！）」'},
+  {pt:'brincar',zh:'玩耍',r:'breen-KAR',icon:'🤹',pos:'verb',tipPt:'Vamos brincar!',tipR:'VA-moosh breen-KAR',tip:'自由活動時間：「Vamos brincar!（我們去玩吧！）」'},
+  {pt:'a minha vez',zh:'輪到我了',r:'a MEE-nya vesh',icon:'🙋',pos:'social',tipPt:'Agora é a minha vez.',tipR:'a-GO-ra eh a MEE-nya vesh',tip:'排隊玩滑梯或鞦韆時教導輪流：「Agora é a minha vez.（現在輪到我）」'},
+  {pt:'espera',zh:'等一等',r:'esh-PE-ra',icon:'✋',pos:'social',tipPt:'Espera um pouco.',tipR:'esh-PE-ra oom POH-koo',tip:'前面有小朋友時：「Espera um pouco.（等一下）」'}
+ ]},
+
+ casa:{n:'指令與回家',em:'🏠',items:[
+  {pt:'casa',zh:'家',r:'KA-za',icon:'🏠',pos:'noun',art:'a',tipPt:'Mais cinco minutos e vamos para casa.',tipR:'mysh SEEN-koo mi-NOO-toosh e VA-moosh pa-ra KA-za',tip:'離開公園前5分鐘預告：「Mais cinco minutos e vamos para casa.（再玩5分鐘就回家）」'},
+  {pt:'autocarro',zh:'巴士 / 公車',r:'ow-too-KA-rroo',icon:'🚌',pos:'noun',art:'o',tipPt:'O autocarro chegou.',tipR:'oo ow-too-KA-rroo she-GOH',tip:'搭車回家時：「O autocarro chegou.（巴士來了）」'},
+  {pt:'casa de banho',zh:'廁所 / 洗手間',r:'KA-za de BA-nyoo',icon:'🚽',pos:'noun',art:'a',tipPt:'Vamos à casa de banho.',tipR:'VA-moosh a KA-za de BA-nyoo',tip:'回家第一件事或出門前：「Vamos à casa de banho.（我們去廁所）」'},
+  {pt:'mãos',zh:'雙手',r:'mowsh',icon:'🧼',pos:'noun',art:'as',tipPt:'Lava as mãos.',tipR:'LA-va ash mowsh',tip:'回家洗手：「Lava as mãos.（洗手）」'},
+  {pt:'voltar para casa',zh:'回家',r:'vol-TAR pa-ra KA-za',icon:'🏡',pos:'verb',tipPt:'Agora vamos voltar para casa.',tipR:'a-GO-ra VA-moosh vol-TAR pa-ra KA-za',tip:'轉換環境時穩定情緒：「Agora vamos voltar para casa.（現在我們回家）」'},
+  {pt:'lavar',zh:'洗 (洗手/洗臉)',r:'la-VAR',icon:'🚰',pos:'verb',tipPt:'Vamos lavar as mãos.',tipR:'VA-moosh la-VAR ash mowsh',tip:'進家門後建立固定流程：「Vamos lavar as mãos.（我們去洗手）」'},
+  {pt:'tirar os sapatos',zh:'脫鞋',r:'ti-RAR oosh sa-PA-toosh',icon:'👟',pos:'verb',tipPt:'Tira os sapatos.',tipR:'TEE-ra oosh sa-PA-toosh',tip:'玄關處視覺提示：「Tira os sapatos.（脫鞋子）」'},
+  {pt:'dar a mão',zh:'牽手',r:'dar a mow',icon:'🤝',pos:'verb',tipPt:'Dá-me a mão.',tipR:'DA-me a mow',tip:'過馬路或人多處：「Dá-me a mão.（牽我的手）」'},
+  {pt:'mais depressa',zh:'快些 / 快一點',r:'mysh de-PRE-sa',icon:'⏩',pos:'social',tipPt:'Anda mais depressa.',tipR:'AN-da mysh de-PRE-sa',tip:'趕時間或過馬路時：「Anda mais depressa.（走快一點）」'},
+  {pt:'já te dou',zh:'等等給你 / 馬上給你',r:'zha te doh',icon:'⏳',pos:'social',tipPt:'Espera, já te dou.',tipR:'esh-PE-ra, zha te doh',tip:'孩子急著要水瓶或點心時安撫：「Espera, já te dou.（等一下，馬上給你）」'},
+  {pt:'ali / lá',zh:'那邊 (指方向)',r:'a-LEE / la',icon:'👉',pos:'social',tipPt:'Olha, está ali!',tipR:'O-lya, esh-TA a-LEE',tip:'配合手指指向遠處目標：「Olha, está ali!（看，在那邊！）」'},
+  {pt:'boa noite',zh:'晚安',r:'BO-a NOY-te',icon:'🌙',pos:'social',tipPt:'Boa noite, até amanhã.',tipR:'BO-a NOY-te, a-TEH a-ma-NYA',tip:'睡前儀式：「Boa noite, até amanhã.（晚安，明天見）」'}
+ ]}
+};
+
+const ROUTE_SENT=[
+ {cat:'route',h:'1. 早上出門與上學 (Manhã e Escola)',hint:'出門前先讓孩子聽一遍，建立行程可預測性。',items:[
+  {pt:'Bom dia! Vamos para a escola.',r:'bong DEE-a! VA-moosh pa-ra a esh-KO-la',zh:'早安！我們去學校。',kind:'escola',target:'escola'},
+  {pt:'Põe a tua mochila.',r:'poyng a TOO-a moo-SHEE-la',zh:'背上你的書包。',kind:'escola',target:'mochila'},
+  {pt:'Onde está a garrafa de água?',r:'ON-de esh-TA a ga-RRA-fa de A-gwa',zh:'水瓶在哪裡？',kind:'escola',target:'garrafa de água'},
+  {pt:'Vamos subir as escadas.',r:'VA-moosh soo-BEER ash esh-KA-dash',zh:'我們上樓梯。',kind:'escola',target:'escadas'},
+  {pt:'Vamos descer as escadas devagar.',r:'VA-moosh desh-SEHR ash esh-KA-dash de-va-GAR',zh:'我們慢慢下樓梯。',kind:'escola',target:'escadas'},
+  {pt:'Diz bom dia à professora!',r:'deesh bong DEE-a a pro-fe-SO-ra',zh:'跟老師說早安！',kind:'escola',target:'Bom dia!'},
+  {pt:'Adeus! Depois venho buscar-te.',r:'a-DEH-oosh! de-POYSH VE-nyoo boosh-KAR-te',zh:'再見！放學我來接你。',kind:'escola',target:'Adeus!'}
+ ]},
+ {cat:'route',h:'2. 接放學與上山跑步徑 (Montanha e Trilho)',hint:'轉換活動時，先說「放學了」，再說「去山上」。',items:[
+  {pt:'A escola acabou. Vamos!',r:'a esh-KO-la a-ka-BOH. VA-moosh!',zh:'放學了。我們走吧！',kind:'escola',target:'escola'},
+  {pt:'Agora vamos subir a montanha.',r:'a-GO-ra VA-moosh soo-BEER a mon-TA-nya',zh:'現在我們去上山。',kind:'montanha',target:'montanha'},
+  {pt:'Vamos andar no trilho.',r:'VA-moosh an-DAR noo TREE-lyoo',zh:'我們在跑步徑上走。',kind:'montanha',target:'trilho'},
+  {pt:'Podes correr aqui.',r:'PO-desh koo-RREHR a-KEE',zh:'你可以在這裡跑。',kind:'montanha',target:'correr'},
+  {pt:'Para! Olha o carro.',r:'PA-ra! O-lya oo KA-rroo',zh:'停下！看車子。',kind:'montanha',target:'parar'},
+  {pt:'Bebe um pouco de água.',r:'BE-be oom POH-koo de A-gwa',zh:'喝一點水。',kind:'escola',target:'beber água'},
+  {pt:'Vamos sentar no banco e descansar.',r:'VA-moosh sen-TAR noo BAN-koo e desh-kan-SAR',zh:'我們坐在長椅上休息。',kind:'montanha',target:'banco'}
+ ]},
+ {cat:'route',h:'3. 兒童公園遊玩互動 (Parque Infantil)',hint:'家長推鞦韆或陪爬攀爬架時，刻意停頓誘導孩子表達。',items:[
+  {pt:'Vamos brincar no parque!',r:'VA-moosh breen-KAR noo PAR-ke',zh:'我們去兒童公園玩！',kind:'parque',target:'parque'},
+  {pt:'Queres ir ao baloiço?',r:'KE-resh eer ow ba-LOY-soo',zh:'你想去玩鞦韆嗎？',kind:'parque',target:'baloiço'},
+  {pt:'Empurra mais! Mais alto!',r:'em-POO-rra mysh! mysh AL-too!',zh:'再推！盪高一點！',kind:'parque',target:'empurrar'},
+  {pt:'Vamos subir à estrutura de escalada.',r:'VA-moosh soo-BEER a esh-troo-TOO-ra de esh-ka-LA-da',zh:'我們爬上攀爬架。',kind:'parque',target:'estrutura de escalada'},
+  {pt:'Segura bem com as mãos!',r:'se-GOO-ra beng kon ash mowsh',zh:'用雙手抓緊！',kind:'parque',target:'trepar'},
+  {pt:'Espera, agora é a vez dele.',r:'esh-PE-ra, a-GO-ra eh a vesh DE-le',zh:'等一等，現在輪到他。',kind:'parque',target:'espera'},
+  {pt:'Queres ir à casa de banho?',r:'KE-resh eer a KA-za de BA-nyoo',zh:'你想去廁所嗎？',kind:'parque',target:'casa de banho'}
+ ]},
+ {cat:'route',h:'4. 方向、節奏與安撫指令 (Direções e Rotina)',hint:'簡短、明確的日常高頻指令，配合手勢使用。',items:[
+  {pt:'Aponta onde queres ir.',r:'a-PON-ta ON-de KE-resh eer',zh:'指一指你想去哪裡。',kind:'casa',target:'ali / lá'},
+  {pt:'Vamos por ali.',r:'VA-moosh poor a-LEE',zh:'我們往那邊走。',kind:'casa',target:'ali / lá'},
+  {pt:'Anda mais depressa!',r:'AN-da mysh de-PRE-sa',zh:'走快一點！',kind:'casa',target:'mais depressa'},
+  {pt:'Calma, já te dou.',r:'KAL-ma, zha te doh',zh:'別急，等等給你（馬上給你）。',kind:'casa',target:'já te dou'},
+  {pt:'Dá-me a mão para atravessar.',r:'DA-me a mow pa-ra a-tra-ve-SAR',zh:'牽我的手過馬路。',kind:'casa',target:'dar a mão'},
+  {pt:'Acabou o parque. Vamos para casa.',r:'a-ka-BOH oo PAR-ke. VA-moosh pa-ra KA-za',zh:'公園玩完了。我們回家吧。',kind:'casa',target:'voltar para casa'},
+  {pt:'Chegámos a casa. Lava as mãos.',r:'she-GA-moosh a KA-za. LA-va ash mowsh',zh:'到家了。去洗手。',kind:'casa',target:'lavar'}
+ ]}
+];
+
+const TIP_GROUPS=[
+ {cat:'tips',h:'5. 互動提示短句 · 上學出門篇',hint:'對應「上學出門」所有詞卡的家長引導示範句。',modKey:'escola'},
+ {cat:'tips',h:'6. 互動提示短句 · 放學上山篇',hint:'對應「放學上山」所有詞卡的家長引導示範句。',modKey:'montanha'},
+ {cat:'tips',h:'7. 互動提示短句 · 兒童公園篇',hint:'對應「兒童公園」所有詞卡的家長引導示範句。',modKey:'parque'},
+ {cat:'tips',h:'8. 互動提示短句 · 指令與回家篇',hint:'對應「指令與回家」所有詞卡的家長引導示範句。',modKey:'casa'}
+].map(g=>({
+ cat:g.cat,
+ h:g.h,
+ hint:g.hint,
+ items:MODS[g.modKey].items.map(it=>({
+  pt:it.tipPt,
+  r:it.tipR,
+  zh:`[${it.zh}] ${it.tip}`,
+  kind:g.modKey,
+  target:it.pt
+ }))
+}));
+
+const SENT=[...ROUTE_SENT,...TIP_GROUPS];
+
+const PRAISE=['Muito bem!','Boa!','Isso mesmo!','Conseguiste!'];
+const SCREENS=['learn','sent','drill','rec','set'];
+let mod='escola',posFilter='all',sentCat='all',cur=null,queue=[],qi=0,correct=0,answered=false,mode='word';
+let timer=null,advanceTimer=null,playbackId=0,speechId=0,voices=[],vsel=null,rate=0.75,fontScale=1;
+let missed=false,hinted=false,lastFocus=null,rec=[];
+
+const synth=window.speechSynthesis;
+function q1(s){return document.querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function zhOn(){return q1('#zhOn').checked}
+function updateChinese(){document.body.classList.toggle('hide-zh',!zhOn());saveSettings()}
+function clearAdvance(){clearTimeout(advanceTimer);advanceTimer=null}
+
+function go(k){
+  if(!SCREENS.includes(k))return;
+  stopAll();clearAdvance();
+  SCREENS.forEach(x=>{
+    q1('#s-'+x).classList.toggle('on',x===k);
+    const tab=q1('#tb-'+x);tab.classList.toggle('on',x===k);
+    tab.setAttribute('aria-selected',String(x===k));tab.tabIndex=x===k?0:-1;
+  });
+  document.querySelectorAll('nav button').forEach((b,i)=>{
+    b.classList.toggle('on',SCREENS[i]===k);
+    if(SCREENS[i]===k)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  });
+  if(k==='rec')renderRec();
+}
+
+function showVoiceNotice(message){
+  const banner=q1('#bn');banner.replaceChildren();
+  const title=document.createElement('b');title.textContent='語音提示';
+  banner.append(title,document.createTextNode(message));banner.style.display='block';
+}
+
+function loadVoices(){
+  if(!synth||!window.SpeechSynthesisUtterance){
+    q1('#voice').innerHTML='<option>此瀏覽器不支援朗讀</option>';q1('#voice').disabled=true;
+    showVoiceNotice('此瀏覽器不支援語音朗讀，仍可瀏覽圖卡與練習。');return;
+  }
+  const saved=localStorage.getItem('pt_asd_voice');
+  const previous=saved||vsel?.name;
+  voices=synth.getVoices()||[];
+  const pt=voices.filter(v=>/^pt(?:-|_|$)/i.test(v.lang));
+  const select=q1('#voice');select.replaceChildren();select.disabled=!pt.length;
+  pt.forEach(v=>{const option=document.createElement('option');option.value=v.name;option.textContent=v.name+' ('+v.lang+')';select.appendChild(option)});
+  vsel=pt.find(v=>v.name===previous)||pt.find(v=>/^pt[-_]PT$/i.test(v.lang))||pt[0]||null;
+  if(vsel)select.value=vsel.name;else select.innerHTML='<option>使用系統葡語語音</option>';
+  if(!pt.length)showVoiceNotice('這台裝置尚未提供葡語語音。iPad 可在「設定 → 輔助使用 → 朗讀內容 → 聲音 → 葡萄牙文 → 葡萄牙 (Joana)」下載，再重開本頁。');
+  else if(!pt.some(v=>/^pt[-_]PT$/i.test(v.lang)))showVoiceNotice('目前為巴西葡語語音；建議在系統下載「葡萄牙 (Joana)」語音，以符合歐洲葡語發音。');
+  else q1('#bn').style.display='none';
+}
+
+function setVoice(){vsel=voices.find(v=>v.name===q1('#voice').value)||null;saveSettings()}
+function setRate(){rate=Number(q1('#rate').value);q1('#rateValue').value=rate.toFixed(2);saveSettings()}
+function setFontScale(){
+  fontScale=Number(q1('#fontScale').value);
+  document.documentElement.style.setProperty('--scale',String(fontScale));
+  q1('#fontValue').value=Math.round(fontScale*100)+'%';
+  saveSettings();
+}
+function cancelSpeech(){speechId++;if(synth)synth.cancel()}
+
+function speak(text,onend){
+  if(!text||!synth||!window.SpeechSynthesisUtterance)return false;
+  cancelSpeech();const id=speechId;
+  const utterance=new SpeechSynthesisUtterance(text);utterance.lang='pt-PT';utterance.rate=rate;
+  if(vsel)utterance.voice=vsel;
+  utterance.onend=()=>{if(id===speechId&&onend)onend()};
+  utterance.onerror=event=>{
+    if(id!==speechId||['canceled','interrupted'].includes(event.error))return;
+    stopAll();
+  };
+  try{synth.speak(utterance);return true}catch{stopAll();return false}
+}
+
+function posLabel(pos){
+  return pos==='noun'?'名詞':pos==='verb'?'動詞':'社交/指令';
+}
+
+function getFilteredItems(){
+  const items=MODS[mod].items;
+  if(posFilter==='all')return items;
+  return items.filter(it=>it.pos===posFilter);
+}
+
+function setPos(p){
+  posFilter=p;
+  document.querySelectorAll('#posFilter button').forEach(btn=>{
+    btn.classList.toggle('on',btn.getAttribute('onclick')===`setPos('${p}')`);
+  });
+  paint();
+}
+
+function speakCardTip(e,i){
+  e.stopPropagation();
+  stopAll();
+  const items=getFilteredItems();
+  if(items[i]&&items[i].tipPt)speak(items[i].tipPt);
+}
+
+function paint(){
+  ['L','D'].forEach(k=>q1('#mods'+k).innerHTML=Object.keys(MODS).map(m=>
+    `<button class="${m===mod?'on':''}" aria-pressed="${m===mod}" onclick="pick('${m}')"><span class="em" aria-hidden="true">${MODS[m].em}</span>${MODS[m].n}</button>`).join(''));
+  const items=getFilteredItems();
+  q1('#gridL').innerHTML=items.map((it,i)=>
+    `<div class="card" role="button" tabindex="0" onclick="openCard(${i})" onkeydown="if(event.key==='Enter'||event.key===' ')openCard(${i})" aria-haspopup="dialog">
+      <div style="width:100%">
+        <div class="icon" aria-hidden="true">${it.icon}</div>
+        <span class="pt" lang="pt-PT">${esc(it.pt)}</span>
+        <span class="resp">${esc(it.r)}</span>
+        <span class="zh">${esc(it.zh)}</span>
+        <span class="tag zh">${posLabel(it.pos)}</span>
+      </div>
+      <button type="button" class="mini-spk" onclick="speakCardTip(event,${i})" title="朗讀互動提示句">🔊 互動句</button>
+    </div>`).join('');
+}
+
+function getFilteredSent(){
+  if(sentCat==='all')return SENT;
+  return SENT.filter(g=>g.cat===sentCat);
+}
+
+function setSentCat(c){
+  sentCat=c;
+  document.querySelectorAll('#sentCatFilter button').forEach(btn=>{
+    btn.classList.toggle('on',btn.getAttribute('onclick')===`setSentCat('${c}')`);
+  });
+  paintSent();
+}
+
+function paintSent(){
+  const groups=getFilteredSent();
+  q1('#sentBox').innerHTML=groups.map((g,gi)=>`<div class="sec"><h3>${esc(g.h)}</h3><div class="hint">${esc(g.hint)}</div>${g.items.map((it,ii)=>
+    `<button class="sline" data-g="${gi}" data-i="${ii}" onclick="playSent(${gi},${ii},this)"><span class="tx"><span class="pt" lang="pt-PT">${esc(it.pt)}</span><span class="resp">${esc(it.r)}</span><span class="zh">${esc(it.zh)}</span></span><span class="sp" aria-hidden="true">🔊</span></button>`).join('')}</div>`).join('');
+}
+
+function playSent(g,i,el){
+  stopAll();
+  const groups=getFilteredSent();
+  el.classList.add('playing');
+  if(!speak(groups[g].items[i].pt,()=>el.classList.remove('playing')))el.classList.remove('playing');
+}
+
+function playSentAll(){
+  stopAll();const id=playbackId;const groups=getFilteredSent();
+  const flat=groups.flatMap((g,gi)=>g.items.map((it,ii)=>({gi,ii,it})));let index=0;
+  function step(){
+    if(id!==playbackId)return;
+    document.querySelectorAll('.sline').forEach(el=>el.classList.remove('playing'));
+    if(index>=flat.length){timer=null;return}
+    const f=flat[index],el=q1(`.sline[data-g="${f.gi}"][data-i="${f.ii}"]`);
+    if(el){el.classList.add('playing');el.scrollIntoView({behavior:'smooth',block:'nearest'})}
+    if(!speak(f.it.pt,()=>{if(id!==playbackId)return;if(el)el.classList.remove('playing');index++;timer=setTimeout(step,1000)}))if(el)el.classList.remove('playing');
+  }
+  step();
+}
+
+function pick(m){if(!MODS[m]||mod===m)return;stopAll();mod=m;paint();resetDrill()}
+
+function showCard(it){
+  cur=it;
+  q1('#fIcon').innerHTML=`<div class="icon" aria-hidden="true">${it.icon}</div>`;
+  q1('#fPt').textContent=it.pt;
+  q1('#fR').textContent=it.r;
+  q1('#fZ').textContent=it.zh+'（'+posLabel(it.pos)+'）';
+  q1('#fTip').innerHTML='<b>家長互動提示：</b>'+esc(it.tip||'指著實物或動作一起說。')+(it.tipPt?`<div class="tip-pt" lang="pt-PT">🗣️ ${esc(it.tipPt)}</div>`:'');
+  if(!q1('#flash').classList.contains('on')){lastFocus=document.activeElement;q1('#flash').classList.add('on');q1('#closeFlashBtn').focus()}
+}
+
+function openCard(i){stopAll();const items=getFilteredItems();showCard(items[i]);speak(cur.pt)}
+function replayCard(){clearTimeout(timer);timer=null;playbackId++;if(cur)speak(cur.pt)}
+function replayTip(){clearTimeout(timer);timer=null;playbackId++;if(cur&&cur.tipPt)speak(cur.tipPt)}
+function closeFlash(){stopAll()}
+
+function playAll(){
+  stopAll();const id=playbackId,items=getFilteredItems();let index=0;
+  function step(){
+    if(id!==playbackId)return;
+    if(index>=items.length){stopAll();return}
+    showCard(items[index]);
+    speak(cur.pt,()=>{if(id!==playbackId)return;index++;timer=setTimeout(step,800)});
+  }
+  step();
+}
+
+function stopAll(){
+  playbackId++;clearTimeout(timer);timer=null;cancelSpeech();
+  const wasOpen=q1('#flash').classList.contains('on');q1('#flash').classList.remove('on');
+  document.querySelectorAll('.sline').forEach(el=>el.classList.remove('playing'));
+  if(wasOpen&&lastFocus?.isConnected)lastFocus.focus();
+}
+
+function shuffle(items){const result=items.slice();for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}return result}
+function progress(count){q1('#pfill').style.width=(count/10*100)+'%';q1('#progress').setAttribute('aria-valuenow',String(count))}
+
+function resetDrill(){
+  clearAdvance();stopAll();queue=[];qi=0;correct=0;answered=false;
+  q1('#q').textContent='選一種練習方式';q1('#qr').textContent='';q1('#qz').textContent='';q1('#opts').replaceChildren();
+  q1('#pnum').textContent='回合 0 / 10';q1('#pscore').textContent='獨立答對 0';progress(0);
+  q1('#startBtn').disabled=false;q1('#sentBtn').disabled=false;q1('#hintBtn').disabled=true;q1('#repBtn').disabled=true;q1('#nextBtn').hidden=true;
+}
+
+function instruction(it){
+  if(it.pos==='noun'&&it.art){
+    const r=Math.random();
+    if(r<.5)return{pt:'Onde está '+it.art+' '+it.pt+'?',r:'',zh:'「'+it.zh+'」在哪裡？'};
+    return{pt:'Aponta para '+it.art+' '+it.pt+'.',r:'',zh:'指一指「'+it.zh+'」'};
+  }
+  return{pt:it.pt,r:it.r,zh:it.zh};
+}
+
+function startDrill(kind){
+  resetDrill();mode=kind;const pool=MODS[mod].items;
+  const own=SENT.flatMap(g=>g.items).filter(s=>s.kind===mod&&pool.some(it=>it.pt===s.target));
+  for(let i=0;i<10;i++){
+    const sentence=(mode==='sent'&&own.length)?own[Math.floor(Math.random()*own.length)]:null;
+    const t=sentence?pool.find(it=>it.pt===sentence.target):pool[Math.floor(Math.random()*pool.length)];
+    const ins=sentence?{pt:sentence.pt,r:sentence.r,zh:sentence.zh}:instruction(t);
+    const distractors=pool.filter(it=>it!==t);
+    queue.push({t,ins,opts:shuffle([t,...shuffle(distractors).slice(0,2)])});
+  }
+  q1('#startBtn').disabled=true;q1('#sentBtn').disabled=true;nextTrial();
+}
+
+function nextTrial(){
+  clearAdvance();if(qi>=queue.length){endDrill();return}
+  answered=false;missed=false;hinted=false;const item=queue[qi];
+  q1('#q').textContent=item.ins.pt;q1('#qr').textContent=item.ins.r;q1('#qz').textContent=item.ins.zh;
+  q1('#pnum').textContent='回合 '+(qi+1)+' / '+queue.length;progress(qi);
+  q1('#hintBtn').disabled=false;q1('#repBtn').disabled=false;q1('#nextBtn').hidden=true;
+  q1('#opts').innerHTML=item.opts.map((o,index)=>
+    `<button class="opt" data-pt="${esc(o.pt)}" onclick="answer(this,${index})"><div class="icon" aria-hidden="true">${o.icon}</div><span class="pt" lang="pt-PT">${esc(o.pt)}</span><span class="zh">${esc(o.zh)}</span></button>`).join('');
+  speak(item.ins.pt);
+}
+
+function repeatQ(){if(queue[qi])speak(queue[qi].ins.pt)}
+
+function hint(){
+  if(answered||!queue[qi])return;hinted=true;
+  const el=[...document.querySelectorAll('.opt')].find(e=>e.dataset.pt===queue[qi].t.pt);
+  if(el){el.style.boxShadow='0 0 0 4px var(--pri)';speak(queue[qi].t.pt)}
+}
+
+function answer(el,index){
+  if(answered||!queue[qi]||el.disabled)return;
+  const item=queue[qi],chosen=item.opts[index];if(!chosen)return;
+  if(chosen.pt===item.t.pt){
+    answered=true;if(!missed&&!hinted)correct++;
+    el.classList.add('good');el.insertAdjacentHTML('beforeend','<span class="mark" aria-label="答對">✓</span>');
+    document.querySelectorAll('.opt').forEach(button=>button.disabled=true);
+    q1('#pscore').textContent='獨立答對 '+correct;progress(qi+1);
+    q1('#hintBtn').disabled=true;
+    q1('#nextBtn').textContent=qi===queue.length-1?'查看結果':'下一題';q1('#nextBtn').hidden=false;
+    log(mod,item.t.pt,'ok',missed||hinted);
+    speak(PRAISE[Math.floor(Math.random()*PRAISE.length)]+' '+item.t.pt);
+    if(q1('#adv').checked)advanceTimer=setTimeout(advanceTrial,1600);
+  }else{
+    missed=true;el.classList.add('bad');el.disabled=true;
+    el.insertAdjacentHTML('beforeend','<span class="mark" aria-label="再試一次">×</span>');
+    speak('Tenta outra vez.');log(mod,item.t.pt,'no',hinted);
+  }
+}
+
+function advanceTrial(){if(!answered)return;clearAdvance();qi++;nextTrial()}
+
+function endDrill(){
+  clearAdvance();answered=false;progress(10);q1('#q').textContent='完成本輪練習！';q1('#qr').textContent='';q1('#qz').textContent='';
+  q1('#opts').innerHTML=`<div class="sum" style="grid-column:1/-1"><div class="big">${correct} / ${queue.length}</div><div class="sub">獨立答對率 ${Math.round(correct/queue.length*100)}%</div><div class="note">已完成全部 ${queue.length} 題。答錯後重試或使用提示的題目不計入獨立答對。</div></div>`;
+  q1('#hintBtn').disabled=true;q1('#repBtn').disabled=true;q1('#nextBtn').hidden=true;
+  q1('#startBtn').disabled=false;q1('#sentBtn').disabled=false;speak(correct>=8?'Muito bem! Excelente!':'Boa! Vamos outra vez.');
+}
+
+function log(m,pt,res,assisted){
+  const row={m,pt,res,assisted,t:new Date().toISOString()};
+  rec.push(row);
+  try{localStorage.setItem('pt_asd_rec',JSON.stringify(rec))}catch{}
+}
+
+function clearRec(){
+  if(!confirm('確定要清除所有練習記錄嗎？'))return;
+  rec=[];
+  try{localStorage.removeItem('pt_asd_rec')}catch{}
+  renderRec();
+}
+
+function renderRec(){
+  const box=q1('#recBox');
+  if(!rec.length){box.innerHTML='<div class="note">還沒有記錄。到「練習」跑一輪就會出現在這裡。</div><div id="recStatus" class="note"></div>';return}
+  const by={};rec.forEach(row=>{by[row.m]??={ok:0,no:0};by[row.m][row.res]++});
+  let html='<table><caption class="note">各場景作答統計（包含重試）</caption><thead><tr><th>場景</th><th>答對</th><th>再試</th><th>正確率</th></tr></thead><tbody>';
+  Object.entries(by).forEach(([m,{ok,no}])=>html+=`<tr><td>${esc(MODS[m]?.n||m)}</td><td class="ok">${ok}</td><td class="no">${no}</td><td>${Math.round(ok/(ok+no)*100)}%</td></tr>`);
+  html+='</tbody></table><table style="margin-top:12px"><caption class="note">最近 40 次作答</caption><thead><tr><th>時間</th><th>場景</th><th>目標詞彙</th><th>結果</th></tr></thead><tbody>';
+  rec.slice(-40).reverse().forEach(row=>html+=`<tr><td>${esc(new Date(row.t).toLocaleString('zh-Hant',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}))}</td><td>${esc(MODS[row.m]?.n||m)}</td><td lang="pt-PT">${esc(row.pt)}</td><td class="${row.res==='ok'?'ok':'no'}">${row.res==='ok'?(row.assisted?'答對（協助）':'獨立答對'):'再試'}</td></tr>`);
+  box.innerHTML=html+'</tbody></table><div id="recStatus" class="note"></div>';
+}
+
+async function exportRec(){
+  const text='時間\t場景\t目標詞彙\t結果\t曾使用協助\n'+rec.map(row=>`${row.t}\t${MODS[row.m]?.n||row.m}\t${row.pt}\t${row.res==='ok'?'答對':'再試'}\t${row.assisted?'是':'否'}`).join('\n');
+  try{await navigator.clipboard.writeText(text);q1('#recStatus').textContent='記錄已複製到剪貼簿。'}
+  catch{
+    q1('#recCopy')?.remove();const field=document.createElement('textarea');field.id='recCopy';field.className='copy-area';field.readOnly=true;field.value=text;q1('#recBox').appendChild(field);field.select();q1('#recStatus').textContent='請全選複製下方文字。';
+  }
+}
+
+function saveSettings(){
+  try{
+    localStorage.setItem('pt_asd_rate',String(rate));
+    localStorage.setItem('pt_asd_scale',String(fontScale));
+    localStorage.setItem('pt_asd_adv',q1('#adv').checked?'1':'0');
+    localStorage.setItem('pt_asd_zh',zhOn()?'1':'0');
+    if(vsel)localStorage.setItem('pt_asd_voice',vsel.name);
+  }catch{}
+}
+
+function loadLocal(){
+  try{
+    const r=localStorage.getItem('pt_asd_rec');if(r)rec=JSON.parse(r);
+    const rt=localStorage.getItem('pt_asd_rate');if(rt){rate=Number(rt);q1('#rate').value=rate;q1('#rateValue').value=rate.toFixed(2)}
+    const sc=localStorage.getItem('pt_asd_scale');
+    if(sc){fontScale=Number(sc);q1('#fontScale').value=fontScale;document.documentElement.style.setProperty('--scale',String(fontScale));q1('#fontValue').value=Math.round(fontScale*100)+'%'}
+    const ad=localStorage.getItem('pt_asd_adv');if(ad!==null)q1('#adv').checked=ad==='1';
+    const zh=localStorage.getItem('pt_asd_zh');if(zh!==null)q1('#zhOn').checked=zh==='1';
+  }catch{}
+}
+
+q1('#adv').addEventListener('change',()=>{
+  saveSettings();clearAdvance();
+  if(answered&&q1('#adv').checked&&q1('#s-drill').classList.contains('on'))advanceTimer=setTimeout(advanceTrial,1600);
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAll();clearAdvance()}});
+if(synth)synth.addEventListener('voiceschanged',loadVoices);
+
+loadLocal();
+paint();
+paintSent();
+renderRec();
+updateChinese();
+loadVoices();
+</script>
+</body>
+</html>
